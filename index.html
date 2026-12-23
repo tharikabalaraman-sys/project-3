@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Plans</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fc;
+        color: #222;
+        padding: 50px 20px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 38px;
+        margin-bottom: 12px;
+        color: #172554;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+      }
+
+      /* Billing Toggle */
+      .billing {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 45px;
+      }
+
+      .billing span {
+        font-weight: bold;
+      }
+
+      .toggle {
+        width: 65px;
+        height: 32px;
+        background: #2563eb;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .toggle::before {
+        content: "";
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background: white;
+        border-radius: 50%;
+        top: 4px;
+        left: 4px;
+        transition: transform 0.3s ease;
+      }
+
+      .toggle.yearly::before {
+        transform: translateX(33px);
+      }
+
+      .save {
+        color: #16a34a;
+        font-size: 13px;
+      }
+
+      /* Pricing Cards */
+      .pricing-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        align-items: stretch;
+      }
+
+      .card {
+        background: white;
+        padding: 35px 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .card h2 {
+        color: #172554;
+        margin-bottom: 15px;
+      }
+
+      .price {
+        font-size: 38px;
+        font-weight: bold;
+        color: #2563eb;
+        margin: 20px 0;
+      }
+
+      .price span {
+        font-size: 14px;
+        color: #777;
+        font-weight: normal;
+      }
+
+      .description {
+        color: #777;
+        margin-bottom: 25px;
+      }
+
+      ul {
+        list-style: none;
+        text-align: left;
+        margin-bottom: 30px;
+      }
+
+      ul li {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      ul li::before {
+        content: "✓ ";
+        color: #16a34a;
+        font-weight: bold;
+      }
+
+      .btn {
+        display: block;
+        text-decoration: none;
+        background: #2563eb;
+        color: white;
+        padding: 13px;
+        border-radius: 8px;
+        font-weight: bold;
+        transition:
+          background 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #1e40af;
+        transform: scale(1.05);
+      }
+
+      /* Popular Card */
+      .popular {
+        border: 2px solid #2563eb;
+        transform: scale(1.04);
+      }
+
+      .popular:hover {
+        transform: scale(1.04) translateY(-12px);
+      }
+
+      .ribbon {
+        position: absolute;
+        top: 15px;
+        right: -32px;
+        background: #2563eb;
+        color: white;
+        padding: 7px 35px;
+        font-size: 12px;
+        transform: rotate(45deg);
+        font-weight: bold;
+      }
+
+      .best {
+        background: #16a34a;
+      }
+
+      .best-card .btn {
+        background: #16a34a;
+      }
+
+      .best-card .btn:hover {
+        background: #15803d;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 850px) {
+        .pricing-cards {
+          grid-template-columns: 1fr;
+          max-width: 450px;
+          margin: auto;
+        }
+
+        .popular,
+        .popular:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Choose Your Perfect Plan</h1>
+
+      <p class="subtitle">Simple and affordable pricing for everyone.</p>
+
+      <!-- Monthly / Yearly Toggle -->
+      <div class="billing">
+        <span>Monthly</span>
+
+        <button
+          class="toggle"
+          id="billingToggle"
+          aria-label="Switch to yearly billing"
+          aria-pressed="false"
+        ></button>
+
+        <span>Yearly</span>
+        <span class="save">Save 20%</span>
+      </div>
+
+      <!-- Pricing Cards -->
+      <div class="pricing-cards">
+        <!-- Basic Plan -->
+        <div class="card">
+          <h2>Basic Plan</h2>
+
+          <p class="description">Perfect for beginners.</p>
+
+          <div class="price" data-monthly="10" data-yearly="8">
+            $10<span>/month</span>
+          </div>
+
+          <ul>
+            <li>5 Projects</li>
+            <li>Basic Support</li>
+            <li>5 GB Storage</li>
+            <li>Basic Features</li>
+          </ul>
+
+          <a href="#" class="btn">Get Started</a>
+        </div>
+
+        <!-- Popular Plan -->
+        <div class="card popular">
+          <div class="ribbon">POPULAR</div>
+
+          <h2>Pro Plan</h2>
+
+          <p class="description">Best for growing users.</p>
+
+          <div class="price" data-monthly="25" data-yearly="20">
+            $25<span>/month</span>
+          </div>
+
+          <ul>
+            <li>Unlimited Projects</li>
+            <li>Priority Support</li>
+            <li>50 GB Storage</li>
+            <li>Advanced Features</li>
+          </ul>
+
+          <a href="#" class="btn">Get Started</a>
+        </div>
+
+        <!-- Best Value Plan -->
+        <div class="card best-card">
+          <div class="ribbon best">BEST VALUE</div>
+
+          <h2>Premium Plan</h2>
+
+          <p class="description">Perfect for professionals.</p>
+
+          <div class="price" data-monthly="50" data-yearly="40">
+            $50<span>/month</span>
+          </div>
+
+          <ul>
+            <li>Unlimited Projects</li>
+            <li>24/7 Support</li>
+            <li>200 GB Storage</li>
+            <li>All Premium Features</li>
+          </ul>
+
+          <a href="#" class="btn">Get Started</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Select toggle button
+      const toggle = document.getElementById("billingToggle");
+
+      // Select all price elements
+      const prices = document.querySelectorAll(".price");
+
+      // Billing toggle event
+      toggle.addEventListener("click", function () {
+        // Switch billing mode
+        toggle.classList.toggle("yearly");
+
+        // Check yearly or monthly
+        const isYearly = toggle.classList.contains("yearly");
+
+        // Update accessibility state
+        toggle.setAttribute("aria-pressed", isYearly);
+        toggle.setAttribute(
+          "aria-label",
+          isYearly ? "Switch to monthly billing" : "Switch to yearly billing",
+        );
+
+        // Change all prices
+        prices.forEach((price) => {
+          const amount = isYearly
+            ? price.dataset.yearly
+            : price.dataset.monthly;
+
+          // Update displayed price
+          price.innerHTML = `$${amount}<span>/month</span>`;
+        });
+      });
+    </script>
+  </body>
+</html>
